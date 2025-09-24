@@ -1,0 +1,21 @@
+public function test(){
+            try {
+                $adminEmail = "virsa.professionaler@gmail.com"; // 👈 change if needed
+
+                // get settings (fallback to .env if null)
+                $settings = DB::table("settings")->first();
+
+                $senderEmail = $settings->sender_email ?? config('mail.from.address');
+                $senderName  = $settings->sender_name  ?? config('mail.from.name');
+
+                Mail::raw('This is a test email from Laravel ✅', function ($message) use ($adminEmail, $senderEmail, $senderName) {
+                    $message->to($adminEmail)
+                            ->subject('Laravel Test Mail')
+                            ->from($senderEmail, $senderName);
+                });
+
+                return "✅ Test email sent successfully to {$adminEmail}";
+            } catch (\Exception $e) {
+                return "❌ Failed to send email: " . $e->getMessage();
+            }
+        }
